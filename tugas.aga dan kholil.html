@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>quizicsa - Belajar Kimia Unsur & Tabel Periodik | MANICSA</title>
+  <style>
+    :root {
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --sage: #9CAF88;
+      --sage-light: #e9efe4;
+      --bg-page: #FAF8F5;
+      --text-main: #1F2937;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* ================= 1. NAVBAR WAJIB ================= */
+    nav {
+      background-color: var(--maroon);
+      color: var(--white);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+    .logo span {
+      color: var(--sage);
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--sage);
+    }
+
+    /* ================= 2. HERO BANNER ================= */
+    .hero {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: var(--white);
+      text-align: center;
+      padding: 75px 20px;
+    }
+    .badge-kelas {
+      background-color: rgba(156, 175, 136, 0.25);
+      border: 1px solid var(--sage);
+      color: var(--sage);
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 25px;
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
+    .btn-cta {
+      background-color: var(--sage);
+      color: #1a1a1a;
+      padding: 13px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      background-color: #8ba176;
+    }
+
+    /* CONTAINER UTAMA */
+    .container {
+      max-width: 1000px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+    section {
+      margin-bottom: 65px;
+    }
+    .section-header {
+      margin-bottom: 25px;
+    }
+    .section-header h2 {
+      color: var(--maroon);
+      font-size: 1.8rem;
+      border-bottom: 4px solid var(--sage);
+      display: inline-block;
+      padding-bottom: 4px;
+    }
+    .section-header p {
+      color: #555;
+      margin-top: 6px;
+    }
+
+    /* ================= 3. MATERI BELAJAR (4 TAB KIMIA) ================= */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 2px solid var(--maroon);
+      background: var(--white);
+      color: var(--maroon);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: var(--white);
+    }
+    .materi-card {
+      background: var(--white);
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border-left: 6px solid var(--maroon);
+    }
+    .materi-card h3 {
+      color: var(--maroon);
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+    .materi-card ul {
+      margin: 12px 0 12px 22px;
+    }
+    .materi-card li {
+      margin-bottom: 8px;
+    }
+    .highlight-box {
+      background: var(--sage-light);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-top: 14px;
+      border-left: 4px solid var(--sage);
+    }
+
+    /* ================= 4. SIMULASI CEK UNSUR KIMIA ================= */
+    .simulasi-box {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+      border: 2px solid var(--sage);
+    }
+    .simulasi-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+    .simulasi-controls select, .simulasi-controls button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .simulasi-controls select {
+      border: 2px solid #ccc;
+      flex: 1;
+      min-width: 220px;
+    }
+    .simulasi-hasil {
+      background: var(--sage-light);
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* ================= 5. FLASHCARD INTERAKTIF ================= */
+    .flashcard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .flashcard {
+      perspective: 1000px;
+      height: 185px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .flashcard-front {
+      background: var(--maroon);
+      color: var(--white);
+    }
+    .flashcard-front h4 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .flashcard-front small {
+      color: var(--sage);
+    }
+    .flashcard-back {
+      background: var(--sage);
+      color: #1a1a1a;
+      transform: rotateY(180deg);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* ================= 6. KUIS EVALUASI (5 SOAL) ================= */
+    .soal-item {
+      background: var(--white);
+      padding: 22px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .pertanyaan-teks {
+      font-weight: 700;
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+    .opsi-label {
+      display: block;
+      padding: 11px 15px;
+      margin: 8px 0;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .opsi-label:hover {
+      background-color: #f5f5f5;
+    }
+    .opsi-label input {
+      margin-right: 10px;
+    }
+    .pembahasan-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-left: 4px solid var(--sage);
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--maroon);
+      color: var(--white);
+      border: none;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--maroon-dark);
+    }
+    .btn-secondary {
+      background: var(--sage);
+      color: #1a1a1a;
+      border: none;
+      padding: 13px 26px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #hasil-kuis {
+      background: var(--white);
+      padding: 25px;
+      border-radius: 12px;
+      border: 3px solid var(--sage);
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* ================= 7. FOOTER IDENTITAS WAJIB ================= */
+    footer {
+      background-color: var(--maroon-dark);
+      color: var(--white);
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+    }
+    footer p {
+      margin: 5px 0;
+      font-size: 0.95rem;
+    }
+    footer .identitas {
+      color: var(--sage);
+      font-weight: 700;
+    }
+
+    /* RESPONSIF HP */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.9rem; }
+      .nav-links { margin-top: 10px; gap: 12px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <nav>
+    <div class="logo">quiz<span>icsa</span></div>
+    <ul class="nav-links">
+      <li><a href="#materi">Materi Kimia</a></li>
+      <li><a href="#simulasi">Eksplorasi Unsur</a></li>
+      <li><a href="#flashcards">Flashcard</a></li>
+      <li><a href="#kuis">Kuis Evaluasi</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+    </ul>
+  </nav>
+
+  <!-- 2. HERO BANNER -->
+  <header class="hero">
+    <div class="badge-kelas">Media Pembelajaran Kimia SMA • MAN Insan Cendekia Sambas</div>
+    <h1>quizicsa: Belajar Kimia Unsur & Tabel Periodik</h1>
+    <p>Pahami struktur atom, sistem golongan dan periode, sifat keperiodikan unsur, serta pengelompokan logam dan non-logam dengan cara yang seru dan interaktif.</p>
+    <a href="#materi" class="btn-cta">Mulai Belajar Sekarang</a>
+  </header>
+
+  <main class="container">
+
+    <!-- 3. BAGIAN MATERI BELAJAR (4 TAB KIMIA) -->
+    <section id="materi">
+      <div class="section-header">
+        <h2>1. Modul Materi Kimia Unsur</h2>
+        <p>Pilih tab topik di bawah ini untuk mempelajari konsep dasar Tabel Periodik Unsur.</p>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="bukaTab('sejarah', this)">Perkembangan Tabel Periodik</button>
+        <button class="tab-btn" onclick="bukaTab('golongan', this)">Golongan & Periode</button>
+        <button class="tab-btn" onclick="bukaTab('sifat', this)">Sifat Keperiodikan Unsur</button>
+        <button class="tab-btn" onclick="bukaTab('klasifikasi', this)">Logam, Non-Logam & Metaloid</button>
+      </div>
+      <div id="materi-content" class="materi-card"></div>
+    </section>
+
+    <!-- 4. FITUR EKSPLORASI UNSUR KIMIA -->
+    <section id="simulasi">
+      <div class="section-header">
+        <h2>2. Kartu Identitas Unsur Kimia</h2>
+        <p>Pilih salah satu unsur di bawah ini untuk melihat nomor atom, massa atom, konfigurasi elektron, dan kegunaannya.</p>
+      </div>
+      <div class="simulasi-box">
+        <label for="pilih-unsur"><strong>Pilih Unsur pada Tabel Periodik:</strong></label>
+        <div class="simulasi-controls">
+          <select id="pilih-unsur">
+            <option value="H">1 - Hidrogen (H)</option>
+            <option value="He">2 - Helium (He)</option>
+            <option value="C">6 - Karbon (C)</option>
+            <option value="O">8 - Oksigen (O)</option>
+            <option value="Na">11 - Natrium (Na)</option>
+            <option value="Cl">17 - Klorin (Cl)</option>
+            <option value="Fe">26 - Besi (Fe)</option>
+            <option value="Au">79 - Emas (Au)</option>
+          </select>
+          <button class="btn-primary" onclick="jalankanSimulasi()">Tampilkan Data Unsur</button>
+        </div>
+        <div id="simulasi-hasil" class="simulasi-hasil"></div>
+      </div>
+    </section>
+
+    <!-- 5. FLASHCARD INTERAKTIF -->
+    <section id="flashcards">
+      <div class="section-header">
+        <h2>3. Flashcard Istilah Kimia</h2>
+        <p>Klik pada kartu untuk membalik dan menghafal pengertian istilah penting dalam kimia unsur.</p>
+      </div>
+      <div id="flashcard-container" class="flashcard-grid"></div>
+    </section>
+
+    <!-- 6. KUIS EVALUASI (5 SOAL) -->
+    <section id="kuis">
+      <div class="section-header">
+        <h2>4. Kuis Evaluasi Kimia Unsur</h2>
+        <p>Jawab 5 soal pilihan ganda berikut untuk mengukur pemahamanmu tentang Tabel Periodik.</p>
+      </div>
+      <div id="kuis-container"></div>
+      <button id="btn-submit-kuis" class="btn-primary" onclick="cekJawaban()">Selesai & Cek Skor</button>
+      <div id="hasil-kuis" style="display: none;"></div>
+      <button id="btn-ulangi-kuis" class="btn-secondary" style="display: none;" onclick="renderKuis()">Ulangi Kuis</button>
+    </section>
+
+  </main>
+
+  <!-- 7. FOOTER IDENTITAS PEMBUAT -->
+  <footer id="tentang">
+    <p><strong>quizicsa</strong> — Media Pembelajaran Interaktif Kimia Unsur & Tabel Periodik</p>
+    <p class="identitas">Dibuat oleh: [ISI NAMA LENGKAP KAMU] • Kelas X-[A/B/C/D] • MAN Insan Cendekia Sambas</p>
+    <p style="font-size: 0.85rem; opacity: 0.8;">Proyek Akhir Semester (UAS) Mata Pelajaran Kode dan Kecerdasan Artifisial 2026/2027</p>
+  </footer>
+
+  <!-- JAVASCRIPT TERINTEGRASI -->
+  <script>
+    // A. DATA 4 TAB MATERI KIMIA UNSUR
+    const dataMateri = {
+      sejarah: {
+        judul: "Perkembangan Sistem Periodik Unsur",
+        isi: `
+          <p>Pengelompokan unsur kimia terus berkembang agar mudah dipelajari berdasarkan kemiripan sifatnya:</p>
+          <ul>
+            <li><strong>Triade Dobereiner:</strong> Mengelompokkan unsur dalam kelompok tiga unsur dengan massa atom tengah merupakan rata-rata dari dua unsur lainnya.</li>
+            <li><strong>Oktaf Newlands:</strong> Menyusun unsur berdasarkan kenaikan massa atom; sifat unsur berulang pada setiap unsur ke-8.</li>
+            <li><strong>Sistem Periodik Mendeleev:</strong> Menyusun unsur berdasarkan kenaikan massa atom dan berani menyisakan kotak kosong untuk unsur yang belum ditemukan.</li>
+            <li><strong>Sistem Periodik Modern (Henry Moseley):</strong> Susunan tabel periodik yang kita pakai sekarang, disusun berdasarkan kenaikan <strong>nomor atom</strong> (jumlah proton).</li>
+          </ul>
+        `
+      },
+      golongan: {
+        judul: "Golongan (Vertikal) & Periode (Horizontal)",
+        isi: `
+          <p>Letak suatu unsur dalam Tabel Periodik Modern ditentukan oleh konfigurasi elektronnya:</p>
+          <ul>
+            <li><strong>Golongan (Kolom Vertikal):</strong> Menunjukkan jumlah <strong>elektron valensi</strong> (elektron di kulit terluar). Unsur dalam satu golongan memiliki sifat kimia yang mirip. Contoh golongan utama:
+              <br>- <em>Golongan IA:</em> Logam Alkali (kecuali Hidrogen)
+              <br>- <em>Golongan IIA:</em> Logam Alkali Tanah
+              <br>- <em>Golongan VIIA:</em> Halogen (pembentuk garam)
+              <br>- <em>Golongan VIIIA:</em> Gas Mulia (sangat stabil)
+            </li>
+            <li><strong>Periode (Baris Horizontal):</strong> Menunjukkan jumlah <strong>kulit atom</strong> yang terisi elektron. Tabel periodik modern terdiri dari 7 periode.</li>
+          </ul>
+          <div class="highlight-box">
+            <strong>Contoh:</strong> Unsur Natrium (<sub>11</sub>Na) memiliki konfigurasi elektron <strong>2, 8, 1</strong>. Karena punya 3 kulit atom, Na berada di <strong>Periode 3</strong>. Karena elektron valensinya 1, Na berada di <strong>Golongan IA</strong>.
+          </div>
+        `
+      },
+      sifat: {
+        judul: "Sifat Keperiodikan Unsur",
+        isi: `
+          <p>Sifat keperiodikan adalah sifat-sifat unsur yang berubah secara teratur seiring bertambahnya nomor atom dalam satu golongan maupun satu periode:</p>
+          <ul>
+            <li><strong>Jari-Jari Atom:</strong> Jarak dari inti atom ke kulit elektron terluar. Dalam satu golongan (dari atas ke bawah) makin <strong>besar</strong> karena jumlah kulit bertambah. Dalam satu periode (dari kiri ke kanan) makin <strong>kecil</strong> karena gaya tarik inti makin kuat.</li>
+            <li><strong>Energi Ionisasi:</strong> Energi minimum yang diperlukan untuk melepaskan satu elektron dari atom netral dalam wujud gas. Makin ke kanan dan ke atas, energi ionisasi cenderung makin <strong>besar</strong>.</li>
+            <li><strong>Afinitas Elektron:</strong> Energi yang dilepaskan atau diserap saat atom menerima satu elektron.</li>
+            <li><strong>Keelektronegatifan:</strong> Kemampuan suatu atom menarik pasangan elektron dalam ikatan kimia. Unsur dengan keelektronegatifan tertinggi adalah <strong>Fluorin (F)</strong>.</li>
+          </ul>
+        `
+      },
+      klasifikasi: {
+        judul: "Logam, Non-Logam, dan Metaloid",
+        isi: `
+          <p>Secara garis besar, unsur-unsur dalam tabel periodik terbagi menjadi tiga kelompok utama:</p>
+          <ul>
+            <li><strong>Unsur Logam (Sebelah Kiri & Tengah):</strong> Umumnya berwujud padat pada suhu ruang (kecuali Raksa/Hg), mengkilap, dapat ditempa, dan penghantar panas serta listrik yang baik (konduktor). Contoh: Besi (Fe), Tembaga (Cu), Emas (Au), Natrium (Na).</li>
+            <li><strong>Unsur Non-Logam (Sebelah Kanan Atas):</strong> Ada yang berwujud gas (Oksigen, Nitrogen), cair (Bromin), dan padat rapuh (Belerang, Karbon). Tidak mengkilap dan bersifat isolator.</li>
+            <li><strong>Unsur Metaloid / Semi-Logam (Garis Tangga Diagonal):</strong> Memiliki sifat peralihan antara logam dan non-logam (semikonduktor), sangat penting dalam pembuatan chip komputer. Contoh: Silikon (Si), Germanium (Ge), Boron (B).</li>
+          </ul>
+        `
+      }
+    };
+
+    function bukaTab(topik, tombol) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      tombol.classList.add('active');
+      const box = document.getElementById('materi-content');
+      box.innerHTML = `<h3>${dataMateri[topik].judul}</h3>${dataMateri[topik].isi}`;
+    }
+
+    // B. DATA & SIMULASI EKSPLORASI UNSUR
+    const dataUnsur = {
+      H:  { nama: "Hidrogen (H)", nomor: 1, massa: "1,008 u", letak: "Golongan IA, Periode 1", konfigurasi: "1", jenis: "Non-Logam", ket: "Unsur paling ringan dan melimpah di alam semesta; komponen utama air (H₂O)." },
+      He: { nama: "Helium (He)", nomor: 2, massa: "4,003 u", letak: "Golongan VIIIA, Periode 1", konfigurasi: "2", jenis: "Gas Mulia (Non-Logam)", ket: "Gas ringan yang tidak mudah terbakar, sering digunakan untuk mengisi balon udara." },
+      C:  { nama: "Karbon (C)", nomor: 6, massa: "12,011 u", letak: "Golongan IVA, Periode 2", konfigurasi: "2, 4", jenis: "Non-Logam", ket: "Unsur dasar penyusun seluruh makhluk hidup, intan, dan grafit." },
+      O:  { nama: "Oksigen (O)", nomor: 8, massa: "15,999 u", letak: "Golongan VIA, Periode 2", konfigurasi: "2, 6", jenis: "Non-Logam", ket: "Gas vital untuk proses respirasi makhluk hidup dan pembakaran." },
+      Na: { nama: "Natrium (Na)", nomor: 11, massa: "22,990 u", letak: "Golongan IA, Periode 3", konfigurasi: "2, 8, 1", jenis: "Logam Alkali", ket: "Logam lunak yang sangat reaktif terhadap air; komponen garam dapur (NaCl)." },
+      Cl: { nama: "Klorin (Cl)", nomor: 17, massa: "35,45 u", letak: "Golongan VIIA, Periode 3", konfigurasi: "2, 8, 7", jenis: "Halogen (Non-Logam)", ket: "Gas berwarna kuning kehijauan yang digunakan sebagai desinfektan air kolam." },
+      Fe: { nama: "Besi (Fe)", nomor: 26, massa: "55,845 u", letak: "Golongan VIIIB, Periode 4", konfigurasi: "2, 8, 14, 2", jenis: "Logam Transisi", ket: "Logam kuat yang menjadi bahan baku utama pembuatan baja dan konstruksi." },
+      Au: { nama: "Emas (Au)", nomor: 79, massa: "196,97 u", letak: "Golongan IB, Periode 6", konfigurasi: "2, 8, 18, 32, 18, 1", jenis: "Logam Transisi", ket: "Logam mulia yang tahan karat, sangat mudah ditempa, dan bernilai ekonomi tinggi." }
+    };
+
+    function jalankanSimulasi() {
+      const kode = document.getElementById('pilih-unsur').value;
+      const u = dataUnsur[kode];
+      const box = document.getElementById('simulasi-hasil');
+      box.style.display = "block";
+      box.innerHTML = `
+        <h4 style="color:#800000; margin-bottom:8px;">Identitas Unsur: ${u.nama}</h4>
+        <p>• <strong>Nomor Atom:</strong> ${u.nomor}  |  <strong>Massa Atom Relatif:</strong> ${u.massa}</p>
+        <p>• <strong>Letak di Tabel Periodik:</strong> ${u.letak}</p>
+        <p>• <strong>Konfigurasi Elektron:</strong> ${u.konfigurasi}</p>
+        <p>• <strong>Klasifikasi:</strong> ${u.jenis}</p>
+        <p style="margin-top:6px;"><em>Kegunaan & Ciri: ${u.ket}</em></p>
+      `;
+    }
+
+    // C. DATA & RENDER FLASHCARD KIMIA
+    const dataFlashcard = [
+      { istilah: "Nomor Atom (Z)", definisi: "Jumlah proton di dalam inti atom suatu unsur yang menjadi dasar urutan Tabel Periodik Modern." },
+      { istilah: "Elektron Valensi", definisi: "Elektron yang berada pada kulit terluar atom dan menentukan nomor golongan serta sifat kimia unsur." },
+      { istilah: "Gas Mulia (VIIIA)", definisi: "Unsur-unsur golongan VIIIA yang memiliki konfigurasi elektron penuh sehingga sangat stabil dan sukar bereaksi." },
+      { istilah: "Jari-Jari Atom", definisi: "Jarak dari inti atom sampai ke kulit elektron terluar; makin ke bawah dalam satu golongan makin besar." },
+      { istilah: "Metaloid", definisi: "Unsur yang memiliki sifat peralihan antara logam dan non-logam (semikonduktor), contohnya Silikon (Si)." },
+      { istilah: "Halogen (VIIA)", definisi: "Kelompok unsur non-logam yang sangat reaktif dan mudah membentuk garam jika bereaksi dengan logam." }
+    ];
+
+    function renderFlashcards() {
+      const container = document.getElementById('flashcard-container');
+      container.innerHTML = "";
+      dataFlashcard.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'flashcard';
+        card.innerHTML = `
+          <div class="flashcard-inner">
+            <div class="flashcard-front">
+              <h4>${item.istilah}</h4>
+              <small>(Klik kartu untuk membalik)</small>
+            </div>
+            <div class="flashcard-back">
+              <p>${item.definisi}</p>
+            </div>
+          </div>
+        `;
+        card.onclick = () => card.classList.toggle('flipped');
+        container.appendChild(card);
+      });
+    }
+
+    // D. DATA & LOGIKA KUIS 5 SOAL KIMIA
+    const dataKuis = [
+      {
+        tanya: "1. Sistem Periodik Unsur Modern yang digunakan saat ini disusun berdasarkan kenaikan...",
+        opsi: ["Massa atom relatif", "Nomor atom (jumlah proton)", "Jumlah neutron", "Titik didih unsur"],
+        benar: 1,
+        bahas: "Henry Moseley menemukan bahwa sifat dasar unsur ditentukan oleh nomor atomnya (jumlah proton), bukan massa atom."
+      },
+      {
+        tanya: "2. Unsur Klorin memiliki nomor atom 17 dengan konfigurasi elektron (2, 8, 7). Letak unsur Klorin dalam tabel periodik adalah...",
+        opsi: ["Golongan IIIA, Periode 7", "Golongan VIIA, Periode 3", "Golongan IIA, Periode 3", "Golongan VIIIA, Periode 2"],
+        benar: 1,
+        bahas: "Elektron valensinya 7 (Golongan VIIA) dan memiliki 3 kulit elektron terisi (Periode 3)."
+      },
+      {
+        tanya: "3. Dalam satu golongan dari atas ke bawah pada tabel periodik, jari-jari atom unsur akan semakin...",
+        opsi: ["Kecil karena elektron berkurang", "Besar karena jumlah kulit atom bertambah", "Tetap sama", "Hilang secara bertahap"],
+        benar: 1,
+        bahas: "Dari atas ke bawah dalam satu golongan, jumlah kulit atom bertambah sehingga jarak inti ke kulit terluar makin jauh."
+      },
+      {
+        tanya: "4. Kelompok unsur pada Golongan VIIIA yang dikenal sangat stabil dan sukar bereaksi dengan unsur lain disebut...",
+        opsi: ["Logam Alkali", "Halogen", "Gas Mulia", "Logam Transisi"],
+        benar: 2,
+        bahas: "Golongan VIIIA adalah Gas Mulia (He, Ne, Ar, Kr, Xe, Rn) yang sudah memiliki elektron valensi penuh."
+      },
+      {
+        tanya: "5. Unsur Silikon (Si) dan Germanium (Ge) banyak dimanfaatkan dalam pembuatan komponen elektronik karena bersifat semikonduktor. Keduanya termasuk kelompok...",
+        opsi: ["Logam Alkali Tanah", "Non-Logam Gas", "Metaloid (Semi-Logam)", "Aktinida"],
+        benar: 2,
+        bahas: "Metaloid berada di perbatasan logam dan non-logam sehingga memiliki sifat semikonduktor."
+      }
+    ];
+
+    function renderKuis() {
+      const container = document.getElementById('kuis-container');
+      container.innerHTML = "";
+      document.getElementById('hasil-kuis').style.display = "none";
+      document.getElementById('btn-submit-kuis').style.display = "inline-block";
+      document.getElementById('btn-ulangi-kuis').style.display = "none";
+
+      dataKuis.forEach((item, idx) => {
+        let opsiHTML = "";
+        item.opsi.forEach((teksOpsi, i) => {
+          opsiHTML += `
+            <label class="opsi-label" id="lbl-${idx}-${i}">
+              <input type="radio" name="soal-${idx}" value="${i}"> ${teksOpsi}
+            </label>
+          `;
+        });
+        container.innerHTML += `
+          <div class="soal-item">
+            <div class="pertanyaan-teks">${item.tanya}</div>
+            <div>${opsiHTML}</div>
+            <div class="pembahasan-box" id="bahas-${idx}" style="display:none;"></div>
+          </div>
+        `;
+      });
+    }
+
+    function cekJawaban() {
+      let skor = 0;
+      for (let i = 0; i < dataKuis.length; i++) {
+        if (!document.querySelector(`input[name="soal-${i}"]:checked`)) {
+          alert("Silakan jawab semua 5 soal terlebih dahulu ya!");
+          return;
+        }
+      }
+
+      dataKuis.forEach((item, idx) => {
+        const terpilih = parseInt(document.querySelector(`input[name="soal-${idx}"]:checked`).value);
+        const lblBenar = document.getElementById(`lbl-${idx}-${item.benar}`);
+        const bahasBox = document.getElementById(`bahas-${idx}`);
+
+        // Indikator jawaban benar warna Sage Green (#9CAF88)
+        lblBenar.style.backgroundColor = "#9CAF88";
+        lblBenar.style.fontWeight = "bold";
+
+        if (terpilih === item.benar) {
+          skor++;
+          bahasBox.innerHTML = `<strong style="color:#2b542c;">✔ Benar!</strong> ${item.bahas}`;
+        } else {
+          document.getElementById(`lbl-${idx}-${terpilih}`).style.backgroundColor = "#f8d7da";
+          bahasBox.innerHTML = `<strong style="color:#800000;">✘ Kurang Tepat.</strong> ${item.bahas}`;
+        }
+        bahasBox.style.display = "block";
+      });
+
+      document.querySelectorAll('#kuis-container input').forEach(el => el.disabled = true);
+      const nilai = skor * 20;
+      const hasilBox = document.getElementById('hasil-kuis');
+      hasilBox.innerHTML = `
+        <h3>Hasil Evaluasi Kuis</h3>
+        <p>Kamu menjawab benar <strong>${skor} dari ${dataKuis.length} soal</strong></p>
+        <p style="font-size: 1.8rem; color: #800000; font-weight: 800; margin-top: 8px;">Nilai Akhir: ${nilai}</p>
+      `;
+      hasilBox.style.display = "block";
+      document.getElementById('btn-submit-kuis').style.display = "none";
+      document.getElementById('btn-ulangi-kuis').style.display = "inline-block";
+    }
+
+    // JALANKAN SAAT HALAMAN DIBUKA
+    window.onload = function() {
+      bukaTab('sejarah', document.querySelector('.tab-btn'));
+      renderFlashcards();
+      renderKuis();
+    };
+  </script>
+</body>
+</html>
